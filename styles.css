@@ -213,10 +213,14 @@ html[data-page-motion="running"] .tilt-card.pointer-active::after { opacity: 1; 
   .tilt-card { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { transition: none !important; animation: none !important; }
-  .mascot-float, .mascot-shadow, .mascot-image { animation: none !important; transform: none !important; }
-  .reveal-card { opacity: 1 !important; translate: none !important; }
-  .tilt-card { transform: none !important; }
-  .mascot-hello { transform: translateX(-50%); }
+  html:not([data-motion-override="allow"]) { scroll-behavior: auto; }
+  html:not([data-motion-override="allow"]) *,
+  html:not([data-motion-override="allow"]) *::before,
+  html:not([data-motion-override="allow"]) *::after { transition: none !important; animation: none !important; }
+  html:not([data-motion-override="allow"]) .mascot-float,
+  html:not([data-motion-override="allow"]) .mascot-shadow,
+  html:not([data-motion-override="allow"]) .mascot-image { animation: none !important; transform: none !important; }
+  html:not([data-motion-override="allow"]) .reveal-card { opacity: 1 !important; translate: none !important; }
+  html:not([data-motion-override="allow"]) .tilt-card { transform: none !important; }
+  html:not([data-motion-override="allow"]) .mascot-hello { transform: translateX(-50%); }
 }

@@ -5,7 +5,8 @@ const sprite = document.querySelector('.mascot-sprite');
 const still = document.querySelector('.mascot-image');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-let userPaused = false;
+// Follow the device preference until the visitor explicitly chooses play/pause.
+let userMotion = null;
 let spriteReady = false;
 const cards = [...document.querySelectorAll('.hero-intro, .identity, .white-card, .hobby, .values, .projects')];
 const tiltCards = [...document.querySelectorAll('.white-card, .hobby')];
@@ -19,16 +20,17 @@ function resetTilt(card) {
 }
 
 function updateMotion() {
-  const running = !reducedMotion.matches && !userPaused;
+  const running = userMotion ?? !reducedMotion.matches;
   root.dataset.pageMotion = running ? 'running' : 'paused';
+  root.dataset.motionOverride = userMotion === true ? 'allow' : 'default';
   if (stage) stage.dataset.motion = root.dataset.pageMotion;
   if (toggle) {
-    toggle.hidden = reducedMotion.matches;
+    toggle.hidden = false;
     toggle.setAttribute('aria-pressed', String(running));
     toggle.textContent = running ? 'Ⅱ 모션 멈추기' : '▷ 모션 켜기';
   }
   if (sprite && still) {
-    sprite.hidden = !spriteReady || reducedMotion.matches;
+    sprite.hidden = !spriteReady || (reducedMotion.matches && userMotion !== true);
     still.hidden = !sprite.hidden;
   }
   if (!running) {
@@ -38,7 +40,7 @@ function updateMotion() {
 }
 
 toggle?.addEventListener('click', () => {
-  userPaused = !userPaused;
+  userMotion = root.dataset.pageMotion !== 'running';
   updateMotion();
 });
 reducedMotion.addEventListener('change', updateMotion);
